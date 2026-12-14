@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c32">
+  <title>Aurema Apartments — Thoughtful living, beautifully managed</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23111c32'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Georgia' font-size='24' fill='%23c9a76a'%3EA%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #111c32;
+      --navy-2: #1b2942;
+      --gold: #c9a76a;
+      --gold-light: #eee2cc;
+      --ink: #20283a;
+      --muted: #788092;
+      --line: #e9e9e6;
+      --paper: #f7f7f4;
+      --white: #fff;
+      --green: #2f8565;
+      --red: #b55f5a;
+      --shadow: 0 16px 48px rgba(17, 28, 50, .09);
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .demo-ribbon { background: #f5ebd9; color: #72552b; text-align: center; padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .landing { min-height: 100vh; background: #fbfaf7; }
+    .site-nav { height: 82px; max-width: 1240px; margin: auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold); font: 600 18px "Playfair Display", serif; transform: rotate(45deg); }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand-copy { line-height: 1.15; }
+    .brand-name { color: var(--navy); font-size: 13px; font-weight: 700; letter-spacing: .18em; }
+    .brand-sub { color: #8d8a82; font-size: 9px; letter-spacing: .22em; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: #555b66; font-size: 13px; }
+    .nav-links a:hover { color: var(--gold); }
+    .button { border: 0; border-radius: 4px; background: var(--navy); color: white; font-weight: 600; padding: 12px 19px; transition: .2s ease; }
+    .button:hover { background: #283953; transform: translateY(-1px); }
+    .button.gold { background: var(--gold); color: #182238; }
+    .button.gold:hover { background: #d7b87f; }
+    .button.outline { background: transparent; border: 1px solid rgba(255,255,255,.55); color: white; }
+    .button.light { background: white; color: var(--navy); border: 1px solid var(--line); }
+    .button.danger { background: #fff3f1; color: var(--red); }
+    .button.small { padding: 8px 12px; font-size: 12px; }
+    .button.full { width: 100%; }
+    .hero { max-width: 1240px; min-height: 555px; margin: 0 auto; padding: 38px 32px 68px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+    .eyebrow { color: #a8864e; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; font-size: 10px; }
+    .hero h1 { font: 500 clamp(43px, 5vw, 66px)/1.13 "Playfair Display", Georgia, serif; letter-spacing: -.025em; color: var(--navy); margin: 18px 0; }
+    .hero h1 em { color: #b08c54; font-weight: 500; }
+    .hero-copy { color: #6f7480; line-height: 1.8; max-width: 450px; font-size: 14px; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .hero-actions .button { padding: 14px 20px; font-size: 13px; }
+    .hero-note { display: flex; gap: 10px; align-items: center; color: #878b93; font-size: 11px; margin-top: 27px; }
+    .hero-note b { color: var(--gold); font-size: 15px; }
+    .hero-image { min-height: 430px; position: relative; border-radius: 3px; overflow: hidden; background: linear-gradient(135deg,#45515b,#a78e6a); }
+    .hero-image:before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,rgba(13,23,41,.68),transparent 58%), url("aurema-residence.svg") center 48% / cover; }
+    .image-caption { position: absolute; bottom: 26px; left: 28px; color: white; }
+    .image-caption span { display: block; opacity: .76; font-size: 10px; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 7px; }
+    .image-caption strong { font: 500 21px "Playfair Display", Georgia, serif; }
+    .image-index { position: absolute; right: 25px; bottom: 29px; color: #fff; font-size: 11px; letter-spacing: .16em; }
+    .stats-strip { border-top: 1px solid #eae8e2; border-bottom: 1px solid #eae8e2; display: grid; grid-template-columns: repeat(4,1fr); max-width: 1240px; margin: 0 auto; padding: 25px 32px; }
+    .stat-cell { padding: 0 24px; border-right: 1px solid #eae8e2; }
+    .stat-cell:first-child { padding-left: 0; }
+    .stat-cell:last-child { border: 0; }
+    .stat-cell strong { display: block; font: 500 24px "Playfair Display", Georgia, serif; color: var(--navy); }
+    .stat-cell span { color: #858994; font-size: 11px; }
+    .section { padding: 85px 32px; max-width: 1240px; margin: auto; }
+    .section-heading { text-align: center; max-width: 570px; margin: 0 auto 38px; }
+    .section-heading h2 { font: 500 38px "Playfair Display", Georgia, serif; color: var(--navy); margin: 11px 0; }
+    .section-heading p { color: var(--muted); line-height: 1.7; font-size: 13px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature-card { border: 1px solid #e9e7e0; padding: 26px; background: white; min-height: 170px; }
+    .feature-icon { color: var(--gold); font-size: 20px; margin-bottom: 20px; }
+    .feature-card h3 { margin: 0 0 9px; color: var(--navy); font: 500 19px "Playfair Display", Georgia, serif; }
+    .feature-card p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 12px; }
+    .development { margin: 0 32px 75px; background: var(--navy); color: white; padding: 39px max(32px, calc((100% - 1176px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .development h2 { margin: 8px 0; font: 500 27px "Playfair Display", Georgia, serif; }
+    .development p { color: #b7bfcc; margin: 0; font-size: 12px; line-height: 1.7; }
+    .development .eyebrow { color: var(--gold); }
+    .development-badges { display: flex; gap: 9px; flex-wrap: wrap; }
+    .development-badges span { border: 1px solid #465269; padding: 11px 15px; color: #e2d4ba; font-size: 11px; }
+    footer { border-top: 1px solid #e9e7e0; padding: 25px 32px; color: #858994; font-size: 11px; }
+    .footer-inner { max-width: 1176px; margin: auto; display: flex; justify-content: space-between; gap: 12px; }
+
+    .app { display: none; min-height: 100vh; background: #f5f6f8; }
+    .app.active { display: flex; }
+    .sidebar { width: 242px; flex: 0 0 242px; background: var(--navy); color: #d5dae3; min-height: 100vh; display: flex; flex-direction: column; padding: 24px 15px 16px; }
+    .sidebar .brand { padding: 0 10px 24px; border-bottom: 1px solid #2c3850; }
+    .sidebar .brand-name { color: white; font-size: 11px; }
+    .sidebar .brand-sub { color: #a2aab8; font-size: 8px; }
+    .sidebar .brand-mark { width: 34px; height: 34px; font-size: 15px; }
+    .side-label { margin: 24px 11px 10px; color: #8290a5; font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 4px; }
+    .side-link { color: #b7c0ce; border: 0; background: transparent; text-align: left; padding: 11px 12px; border-radius: 4px; display: flex; align-items: center; gap: 12px; font-size: 12px; }
+    .side-link:hover,.side-link.active { background: #263650; color: white; }
+    .side-icon { width: 18px; color: var(--gold); text-align: center; font-size: 14px; }
+    .sidebar-bottom { margin-top: auto; border-top: 1px solid #2c3850; padding-top: 15px; }
+    .sidebar-bottom button { width: 100%; text-align: left; }
+    .app-main { min-width: 0; flex: 1; }
+    .topbar { height: 72px; background: white; border-bottom: 1px solid #eaebee; display: flex; justify-content: space-between; align-items: center; padding: 0 32px; }
+    .topbar-left { display: flex; align-items: center; gap: 15px; }
+    .mobile-brand { display: none; }
+    .page-context { color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 14px; }
+    .role-switch { border: 1px solid #e6e8ed; background: white; color: #4a5260; border-radius: 4px; padding: 8px 10px; font-size: 11px; }
+    .demo-pill { background: #f7ecd9; color: #795b2d; border-radius: 3px; padding: 6px 9px; font-size: 9px; letter-spacing: .1em; font-weight: 700; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-light); color: #70562f; font-size: 11px; font-weight: 700; }
+    .content { max-width: 1460px; padding: 28px 32px 50px; margin: auto; }
+    .page-title-row { display: flex; justify-content: space-between; gap: 18px; align-items: center; margin-bottom: 22px; }
+    .page-title { color: var(--navy); font: 500 28px "Playfair Display", Georgia, serif; margin: 0 0 5px; }
+    .page-subtitle { color: var(--muted); font-size: 11px; }
+    .title-actions { display: flex; gap: 9px; align-items: center; }
+    .cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+    .metric { background: white; border: 1px solid #e9ebef; border-radius: 5px; padding: 17px 18px; }
+    .metric-label { display: flex; justify-content: space-between; align-items: center; color: #7d8491; font-size: 10px; }
+    .metric-symbol { color: var(--gold); font-size: 17px; }
+    .metric-value { margin: 12px 0 5px; color: var(--navy); font: 500 26px "Playfair Display", Georgia, serif; }
+    .metric-note { color: #949aa4; font-size: 10px; }
+    .metric-note.positive { color: var(--green); }
+    .content-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,.85fr); gap: 16px; }
+    .content-grid > *,.panel { min-width: 0; }
+    .panel { background: white; border: 1px solid #e9ebef; border-radius: 5px; margin-bottom: 16px; overflow: hidden; }
+    .panel-head { padding: 17px 19px; border-bottom: 1px solid #eff0f2; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .panel-head h2 { color: var(--navy); font: 500 17px "Playfair Display", Georgia, serif; margin: 0; }
+    .panel-head p { color: #959ba5; font-size: 10px; margin: 4px 0 0; }
+    .panel-body { padding: 18px 19px; }
+    .table-wrap { width: 100%; min-width: 0; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 520px; }
+    th { text-align: left; color: #9299a4; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; padding: 11px 12px; background: #fafbfc; }
+    td { padding: 12px; border-top: 1px solid #f0f1f3; font-size: 11px; color: #505968; }
+    td strong { color: #273248; font-weight: 600; }
+    .status { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 5px 8px; background: #eaf5ef; color: #428365; font-size: 9px; white-space: nowrap; }
+    .status:before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status.due,.status.open { background: #fbf1de; color: #9c7537; }
+    .status.vacant { background: #edf0f4; color: #707b8b; }
+    .status.progress { background: #eaf0fb; color: #5576ad; }
+    .status.high { background: #f9eae8; color: #ac5e58; }
+    .rent-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #f0f1f3; }
+    .rent-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .rent-icon { flex: 0 0 34px; height: 34px; border-radius: 50%; background: #f5efe5; display: grid; place-items: center; color: #a47e43; font-size: 12px; }
+    .rent-info { flex: 1; min-width: 0; }
+    .rent-info strong { display: block; color: #344054; font-size: 11px; }
+    .rent-info span { color: #9299a4; font-size: 9px; }
+    .rent-amount { color: var(--navy); font-weight: 700; font-size: 11px; }
+    .progress-track { height: 6px; border-radius: 6px; background: #edf0f2; overflow: hidden; margin: 11px 0 8px; }
+    .progress-fill { height: 100%; background: var(--gold); border-radius: inherit; }
+    .progress-caption { display: flex; justify-content: space-between; color: #9299a4; font-size: 9px; }
+    .unit-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .unit-card { padding: 15px; border: 1px solid #e9ebef; background: white; border-radius: 5px; }
+    .unit-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .unit-number { color: var(--navy); font: 500 18px "Playfair Display", Georgia, serif; }
+    .unit-kind { color: #969ca6; font-size: 9px; margin-top: 7px; }
+    .unit-rent { color: #4b5360; font-size: 11px; margin: 12px 0 8px; font-weight: 600; }
+    .unit-tenant { color: #898f9b; font-size: 9px; }
+    .toolbar { display: flex; gap: 9px; margin-bottom: 14px; flex-wrap: wrap; }
+    .search { border: 1px solid #e5e8ec; background: white; border-radius: 4px; padding: 9px 11px; min-width: 190px; font-size: 11px; outline: 0; }
+    .search:focus,input:focus,select:focus,textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,167,106,.12); }
+    .notice { border-left: 2px solid var(--gold); background: #fcfaf6; padding: 13px 15px; margin-bottom: 10px; }
+    .notice:last-child { margin-bottom: 0; }
+    .notice strong { color: #394255; font-size: 11px; }
+    .notice p { color: #788092; font-size: 10px; line-height: 1.6; margin: 6px 0; }
+    .notice time { color: #a1a6ae; font-size: 9px; }
+    .empty { color: #858d99; text-align: center; padding: 30px 12px; font-size: 12px; }
+    .tenant-welcome { background: var(--navy); color: white; padding: 27px; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 17px; border-radius: 5px; }
+    .tenant-welcome h2 { font: 500 23px "Playfair Display", Georgia, serif; margin: 7px 0 5px; }
+    .tenant-welcome p { margin: 0; color: #bac3d0; font-size: 11px; }
+    .tenant-welcome .eyebrow { color: var(--gold); }
+    .due-amount { text-align: right; }
+    .due-amount span { display: block; color: #c4cbd5; font-size: 10px; }
+    .due-amount strong { font: 500 25px "Playfair Display", Georgia, serif; color: var(--gold); display: block; margin: 3px 0 9px; }
+    .shop-banner { background: #f9f6f0; border: 1px solid #eee6d9; padding: 15px 17px; display: flex; align-items: center; gap: 12px; color: #74603d; font-size: 11px; margin-bottom: 16px; }
+    .shop-banner strong { display: block; color: #54452e; margin-bottom: 3px; }
+    .modal-backdrop { position: fixed; z-index: 20; inset: 0; background: rgba(15,24,40,.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: min(100%, 490px); max-height: 90vh; overflow-y: auto; background: white; border-radius: 7px; box-shadow: var(--shadow); }
+    .modal-head { padding: 19px 22px; border-bottom: 1px solid #eff0f2; display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { font: 500 20px "Playfair Display", Georgia, serif; color: var(--navy); margin: 0; }
+    .icon-button { border: 0; background: transparent; font-size: 21px; color: #7d8491; }
+    .modal-body { padding: 21px 22px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; color: #505968; font-size: 10px; font-weight: 600; margin-bottom: 6px; }
+    .field input,.field select,.field textarea { display: block; width: 100%; border: 1px solid #e1e4e9; border-radius: 4px; padding: 10px 11px; outline: 0; font-size: 11px; color: #384254; background: white; }
+    .field textarea { min-height: 85px; resize: vertical; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .helper { color: #8b929e; font-size: 9px; line-height: 1.6; margin: -4px 0 14px; }
+    .toast { position: fixed; z-index: 30; bottom: 23px; left: 50%; transform: translate(-50%,20px); opacity: 0; pointer-events: none; background: var(--navy); color: white; padding: 12px 17px; border-radius: 5px; box-shadow: var(--shadow); font-size: 11px; transition: .25s ease; }
+    .toast.show { transform: translate(-50%,0); opacity: 1; }
+    .mobile-menu { display: none; border: 0; background: transparent; color: var(--navy); font-size: 22px; }
+    @media(max-width: 920px) {
+      .hero { gap: 30px; }
+      .hero-image { min-height: 370px; }
+      .sidebar { width: 210px; flex-basis: 210px; }
+      .content { padding: 24px 21px 40px; }
+      .topbar { padding: 0 21px; }
+      .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .unit-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width: 700px) {
+      .site-nav { height: 68px; padding: 0 18px; }
+      .nav-links { display: none; }
+      .site-nav > .button { padding: 10px 12px; font-size: 11px; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; padding: 30px 19px 40px; gap: 27px; }
+      .hero h1 { font-size: 47px; }
+      .hero-image { min-height: 280px; }
+      .stats-strip { padding: 19px; grid-template-columns: repeat(2,1fr); row-gap: 17px; }
+      .stat-cell { padding: 0 12px; border: 0; }
+      .stat-cell:nth-child(odd) { padding-left: 0; border-right: 1px solid #eae8e2; }
+      .stat-cell strong { font-size: 21px; }
+      .section { padding: 58px 19px; }
+      .section-heading h2 { font-size: 31px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .development { margin: 0 19px 45px; padding: 28px 22px; flex-direction: column; align-items: flex-start; }
+      .footer-inner { flex-direction: column; }
+      .app.active { display: block; }
+      .sidebar { position: fixed; z-index: 15; top: 0; bottom: 0; left: 0; width: 265px; transform: translateX(-105%); transition: transform .22s ease; box-shadow: var(--shadow); }
+      .sidebar.open { transform: translateX(0); }
+      .topbar { height: 61px; padding: 0 14px; }
+      .mobile-menu { display: block; }
+      .mobile-brand { display: block; color: var(--navy); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+      .page-context { display: none; }
+      .top-actions { gap: 8px; }
+      .demo-pill { display: none; }
+      .role-switch { padding: 7px; font-size: 10px; }
+      .content { padding: 20px 14px 36px; }
+      .page-title-row { align-items: flex-start; flex-direction: column; }
+      .title-actions { align-self: stretch; }
+      .title-actions .button { flex: 1; }
+      .page-title { font-size: 25px; }
+      .cards { gap: 9px; }
+      .metric { padding: 13px; }
+      .metric-value { font-size: 22px; }
+      .metric-label { font-size: 9px; }
+      .content-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+      .unit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+      .unit-card { padding: 12px; }
+      .tenant-welcome { padding: 19px; flex-direction: column; align-items: flex-start; }
+      .due-amount { text-align: left; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .panel-head { padding: 15px; }
+      .panel-body { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">AUREMA APARTMENTS &nbsp;·&nbsp; INTERACTIVE DEMO &nbsp;·&nbsp; ALL TENANT AND PAYMENT DATA IS SIMULATED</div>
+  <main class="landing" id="landing">
+    <nav class="site-nav">
+      <a class="brand" href="#" aria-label="Aurema Apartments home">
+        <span class="brand-mark"><span>A</span></span>
+        <span class="brand-copy"><span class="brand-name">AUREMA APARTMENTS</span><span class="brand-sub">A PLACE TO CALL HOME</span></span>
+      </a>
+      <div class="nav-links"><a href="#residences">Residences</a><a href="#experience">The experience</a><a href="#development">Our vision</a></div>
+      <button class="button" data-action="enter" data-role="landlord">Explore the demo <span aria-hidden="true">→</span></button>
+    </nav>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Nairobi · Thoughtfully managed</div>
+        <h1>Everyday living,<br><em>elevated.</em></h1>
+        <p class="hero-copy">Welcome to Aurema Apartments — a considered collection of city homes and neighborhood storefronts, with the warmth of a place made to belong.</p>
+        <div class="hero-actions"><button class="button" data-action="enter" data-role="tenant">Explore tenant experience <span aria-hidden="true">→</span></button><button class="button light" data-action="enter" data-role="landlord">Landlord demo</button></div>
+        <div class="hero-note"><b>✳</b><span>Seven welcoming homes. Two neighborhood shops. A brighter future taking shape.</span></div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Contemporary residence surrounded by greenery">
+        <div class="image-caption"><span>Aurema Apartments</span><strong>Made for the rhythm of home.</strong></div><div class="image-index">01 &nbsp;—&nbsp; 03</div>
+      </div>
+    </section>
+    <div class="stats-strip" id="residences">
+      <div class="stat-cell"><strong>07</strong><span>Completed single-room homes</span></div><div class="stat-cell"><strong>02</strong><span>Street-facing commercial shops</span></div><div class="stat-cell"><strong>KSh 4,000</strong><span>Monthly room rent</span></div><div class="stat-cell"><strong>In progress</strong><span>Second &amp; third floor development</span></div>
+    </div>
+    <section class="section" id="experience">
+      <div class="section-heading"><div class="eyebrow">A thoughtful approach</div><h2>More than a place to stay.</h2><p>Clear communication, considered details and attentive management create a better experience for everyone who calls Aurema home.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">◈</div><h3>Simple, transparent living</h3><p>Know what is due, when it is due and where every payment stands. Your tenant portal keeps the essentials close at hand.</p></article>
+        <article class="feature-card"><div class="feature-icon">✳</div><h3>Care that follows through</h3><p>Report a maintenance concern directly, follow its progress and stay in the loop with timely property announcements.</p></article>
+        <article class="feature-card"><div class="feature-icon">⌂</div><h3>Growing with purpose</h3><p>Our next chapter is already underway. New floors are planned to bring more homes to this welcoming community.</p></article>
+      </div>
+    </section>
+    <section class="development" id="development">
+      <div><div class="eyebrow">The next chapter</div><h2>Building for what comes next.</h2><p>Second and third floors are under construction. These future residences are not yet available for rent.</p></div>
+      <div class="development-badges"><span>02 · Future development</span><span>03 · Future development</span></div>
+    </section>
+    <footer><div class="footer-inner"><span>© 2026 Aurema Apartments · Property of George Kiambi</span><span>Demo prototype · No real payment processing</span></div></footer>
+  </main>
+
+  <section class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-action="home">
+        <span class="brand-mark"><span>A</span></span><span class="brand-copy"><span class="brand-name">AUREMA APARTMENTS</span><span class="brand-sub">PROPERTY MANAGEMENT</span></span>
+      </a>
+      <div class="side-label">Workspace</div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="sidebar-bottom"><button class="side-link" data-action="home"><span class="side-icon">↩</span>Back to website</button></div>
+    </aside>
+    <div class="app-main">
+      <header class="topbar"><div class="topbar-left"><button class="mobile-menu" data-action="menu" aria-label="Open navigation">☰</button><span class="mobile-brand">AUREMA</span><span class="page-context" id="breadcrumbs">Property overview</span></div><div class="top-actions"><span class="demo-pill">DEMO MODE</span><select class="role-switch" id="roleSwitch" aria-label="Choose demo view"><option value="landlord">Landlord view</option><option value="tenant">Tenant view</option></select><span class="avatar" id="avatar">GK</span></div></header>
+      <div class="content" id="content"></div>
+    </div>
+  </section>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-button" data-action="close-modal" aria-label="Close dialog">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const seed = {
+      units: [
+        {id:"Room 01",type:"room",rent:4000,tenant:"Amina Njeri",phone:"0712 000 101"},
+        {id:"Room 02",type:"room",rent:4000,tenant:"Brian Otieno",phone:"0712 000 102"},
+        {id:"Room 03",type:"room",rent:4000,tenant:"Wanjiku Kamau",phone:"0712 000 103"},
+        {id:"Room 04",type:"room",rent:4000,tenant:"Kevin Mwangi",phone:"0712 000 104"},
+        {id:"Room 05",type:"room",rent:4000,tenant:"Zuri Achieng",phone:"0712 000 105"},
+        {id:"Room 06",type:"room",rent:4000,tenant:"",phone:""},
+        {id:"Room 07",type:"room",rent:4000,tenant:"",phone:""},
+        {id:"Shop 01",type:"shop",rent:4500,tenant:"Malaika Market",phone:"0712 000 201"},
+        {id:"Shop 02",type:"shop",rent:4500,tenant:"",phone:""}
+      ],
+      payments: [
+        {name:"Amina Njeri",unit:"Room 01",amount:4000,date:"2026-12-03",method:"M-Pesa · demo",status:"Paid",ref:"DEMO-1042"},
+        {name:"Brian Otieno",unit:"Room 02",amount:4000,date:"2026-12-02",method:"M-Pesa · demo",status:"Paid",ref:"DEMO-1041"},
+        {name:"Wanjiku Kamau",unit:"Room 03",amount:4000,date:"2026-11-29",method:"M-Pesa · demo",status:"Paid",ref:"DEMO-1039"},
+        {name:"Malaika Market",unit:"Shop 01",amount:4500,date:"2026-11-28",method:"Bank · demo",status:"Paid",ref:"DEMO-1038"}
+      ],
+      due:["Wanjiku Kamau","Kevin Mwangi","Zuri Achieng","Malaika Market"],
+      maintenance:[
+        {unit:"Room 02",name:"Brian Otieno",issue:"Kitchen tap is dripping",priority:"Normal",status:"Open",date:"2026-12-11"},
+        {unit:"Room 05",name:"Zuri Achieng",issue:"Hallway light needs attention",priority:"High",status:"In progress",date:"2026-12-09"}
+      ],
+      announcements:[
+        {title:"Welcome to your Aurema tenant portal",text:"Use this space to keep track of your rent, raise maintenance requests and stay up to date with building news.",date:"2026-12-01"},
+        {title:"A new chapter is taking shape",text:"Construction on the second and third floors is underway. We will share updates as work progresses.",date:"2026-12-05"}
+      ],
+      tenantPayments:[{amount:4000,date:"2026-11-29",method:"M-Pesa · demo",ref:"DEMO-1039",status:"Paid"}],
+      tenantRequests:[]
+    };
+    let data;
+    try { data = JSON.parse(localStorage.getItem("aurema-demo-data")) || structuredClone(seed); } catch { data = structuredClone(seed); }
+    let role = "landlord", page = "overview";
+    const tenantName = "Wanjiku Kamau", tenantUnit = "Room 03";
+    const menus = {
+      landlord:[["Overview","overview","⌂"],["Units & shops","units","▦"],["Tenants","tenants","♙"],["Rent & payments","payments","◉"],["Maintenance","maintenance","⚒"],["Announcements","announcements","✳"]],
+      tenant:[["My home","home","⌂"],["Rent & payments","payments","◉"],["Maintenance","maintenance","⚒"],["Announcements","announcements","✳"]]
+    };
+    const money = n => "KSh " + Number(n).toLocaleString("en-KE");
+    const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function save(){ localStorage.setItem("aurema-demo-data",JSON.stringify(data)); }
+    function enter(nextRole){role=nextRole;page=nextRole==="tenant"?"home":"overview";document.getElementById("landing").style.display="none";document.getElementById("app").classList.add("active");document.getElementById("roleSwitch").value=role;render();}
+    function home(){document.getElementById("app").classList.remove("active");document.getElementById("landing").style.display="block";document.getElementById("sidebar").classList.remove("open");}
+    function setRole(nextRole){role=nextRole;page=role==="tenant"?"home":"overview";render();}
+    function render(){
+      const nav=document.getElementById("sideNav");
+      nav.innerHTML=menus[role].map(([label,key,icon])=>`<button class="side-link ${page===key?"active":""}" data-action="navigate" data-page="${key}"><span class="side-icon">${icon}</span>${label}</button>`).join("");
+      document.getElementById("avatar").textContent=role==="landlord"?"GK":"WK";
+      document.getElementById("breadcrumbs").textContent=(menus[role].find(x=>x[1]===page)||["Dashboard"])[0];
+      document.getElementById("content").innerHTML=role==="landlord"?landlordPage():tenantPage();
+      document.getElementById("sidebar").classList.remove("open");
+    }
+    function pageHeader(title,sub,action=""){return `<div class="page-title-row"><div><h1 class="page-title">${title}</h1><div class="page-subtitle">${sub}</div></div>${action?`<div class="title-actions">${action}</div>`:""}</div>`;}
+    function metric(label,value,note,icon="◈",positive=false){return `<div class="metric"><div class="metric-label">${label}<span class="metric-symbol">${icon}</span></div><div class="metric-value">${value}</div><div class="metric-note ${positive?"positive":""}">${note}</div></div>`;}
+    function stateTag(status){let c=status==="Paid"?"":status==="Open"?"open":status==="In progress"?"progress":status==="High"?"high":status==="Vacant"?"vacant":"due";return `<span class="status ${c}">${escapeHtml(status)}</span>`;}
+    function expectedMonthly(){return data.units.filter(u=>u.tenant).reduce((sum,u)=>sum+u.rent,0);}
+    function collectedThisMonth(){return data.payments.filter(p=>p.date.startsWith("2026-12")&&(p.status==="Paid"||p.status==="Partial")).reduce((sum,p)=>sum+p.amount,0);}
+    function paymentRows(items){return items.map(p=>`<tr><td><strong>${escapeHtml(p.name||tenantName)}</strong><br><span style="color:#979da7;font-size:9px">${escapeHtml(p.ref||"DEMO")}</span></td><td>${escapeHtml(p.unit||tenantUnit)}</td><td>${escapeHtml(p.date)}</td><td>${escapeHtml(p.method||"M-Pesa · demo")}</td><td><strong>${money(p.amount)}</strong></td><td>${stateTag(p.status||"Paid")}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No payment records yet.</td></tr>`;}
+    function paymentTable(items){return `<div class="table-wrap"><table><thead><tr><th>Tenant / reference</th><th>Unit</th><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody>${paymentRows(items)}</tbody></table></div>`;}
+    function dashboard(){
+      let rooms=data.units.filter(u=>u.type==="room"), occupied=rooms.filter(u=>u.tenant).length, vacant=rooms.length-occupied;
+      let expected=expectedMonthly(), collected=collectedThisMonth(), outstanding=Math.max(0,expected-collected);
+      return `${pageHeader("Good morning, George","Here’s the latest on your property · December 2026",`<button class="button gold" data-action="open-modal" data-modal="tenant">＋ Add tenant</button>`)}
+      <div class="cards">${metric("Occupied rooms",`${occupied} / ${rooms.length}`,`${vacant} vacant · single rooms`,"⌂",true)}${metric("Expected monthly rent",money(expected),"From occupied units & shops","◉")}${metric("Rent collected",money(collected),"December · demo records","↗",true)}${metric("Outstanding rent",money(outstanding),"Across occupied units","!")}</div>
+      <div class="content-grid"><div>
+        <section class="panel"><div class="panel-head"><div><h2>Recent rent activity</h2><p>December 2026 · simulated records only</p></div><button class="button light small" data-action="navigate" data-page="payments">View all</button></div>${paymentTable(data.payments.slice(0,4))}</section>
+        <section class="panel"><div class="panel-head"><div><h2>Unit availability</h2><p>7 completed rooms · 2 commercial shops</p></div><button class="button light small" data-action="navigate" data-page="units">Manage units</button></div><div class="panel-body"><div class="unit-grid">${data.units.slice(0,7).map(unitCard).join("")}</div></div></section>
+      </div><div>
+        <section class="panel"><div class="panel-head"><div><h2>December collection</h2><p>Rent received against expected</p></div></div><div class="panel-body"><div style="font:500 26px 'Playfair Display',serif;color:#111c32">${expected?Math.round(collected/expected*100):0}% <span style="font:400 10px 'DM Sans',sans-serif;color:#9299a4">collected</span></div><div class="progress-track"><div class="progress-fill" style="width:${expected?Math.min(100,collected/expected*100):0}%"></div></div><div class="progress-caption"><span>${money(collected)} received</span><span>${money(expected)} expected</span></div><div style="margin-top:19px"><div class="rent-row"><div class="rent-icon">⌂</div><div class="rent-info"><strong>${vacant} rooms available</strong><span>Single rooms · ${money(4000)} / month</span></div><span class="status vacant">Vacant</span></div><div class="rent-row"><div class="rent-icon">⚒</div><div class="rent-info"><strong>${data.maintenance.filter(m=>m.status!=="Resolved").length} open maintenance requests</strong><span>Review and update status</span></div><button class="button light small" data-action="navigate" data-page="maintenance">Review</button></div></div></div></section>
+        <section class="panel"><div class="panel-head"><div><h2>Latest announcement</h2><p>Shared with residents</p></div><button class="button light small" data-action="navigate" data-page="announcements">All</button></div><div class="panel-body">${announcementList(data.announcements.slice(0,1))}</div></section>
+      </div></div>`;
+    }
+    function unitCard(u){return `<article class="unit-card"><div class="unit-card-top"><span class="unit-number">${escapeHtml(u.id.replace("Room ","R").replace("Shop ","S"))}</span>${stateTag(u.tenant?"Occupied":"Vacant")}</div><div class="unit-kind">${u.type==="room"?"Single room":"Commercial shop"}</div><div class="unit-rent">${money(u.rent)} <span style="font-weight:400;color:#9299a4">/ month</span></div><div class="unit-tenant">${escapeHtml(u.tenant||"Ready for a new resident")}</div></article>`;}
+    function unitsPage(){return `${pageHeader("Units & shops","Manage completed residences and commercial spaces",`<button class="button gold" data-action="open-modal" data-modal="tenant">＋ Assign a tenant</button>`)}<div class="shop-banner"><span style="font-size:19px">✧</span><div><strong>Growing Aurema, thoughtfully.</strong>Second and third floors are under construction and are shown as future development only—not available for rent.</div></div><div class="unit-grid">${data.units.map(unitCard).join("")}</div><section class="panel" style="margin-top:18px"><div class="panel-head"><div><h2>Future development</h2><p>Not yet available for rent</p></div><span class="status progress">Under construction</span></div><div class="panel-body" style="display:flex;gap:12px;flex-wrap:wrap"><span class="development-badges"><span style="display:inline-block;background:var(--navy);color:#e2d4ba">Second floor · Planned homes</span></span><span class="development-badges"><span style="display:inline-block;background:var(--navy);color:#e2d4ba">Third floor · Planned homes</span></span></div></section>`;}
+    function tenantsPage(){let occupants=data.units.filter(u=>u.tenant);return `${pageHeader("Tenants","Resident directory and unit assignments",`<button class="button gold" data-action="open-modal" data-modal="tenant">＋ Register tenant</button>`)}<section class="panel"><div class="panel-head"><div><h2>Current residents</h2><p>${occupants.length} active tenancy records · sample identities are fictional</p></div></div><div class="table-wrap"><table><thead><tr><th>Tenant</th><th>Unit</th><th>Type</th><th>Monthly rent</th><th>Phone · fictional</th><th>Rent status</th></tr></thead><tbody>${occupants.map(u=>`<tr><td><strong>${escapeHtml(u.tenant)}</strong></td><td>${u.id}</td><td>${u.type==="shop"?"Commercial":"Single room"}</td><td>${money(u.rent)}</td><td>${escapeHtml(u.phone||"—")}</td><td>${stateTag(data.due.includes(u.tenant)?"Due":"Paid")}</td></tr>`).join("")}</tbody></table></div></section>`;}
+    function paymentsPage(){
+      const expected=expectedMonthly(),collected=collectedThisMonth();
+      const balance=role==="tenant"?(data.due.includes(tenantName)?(data.units.find(u=>u.id===tenantUnit)?.rent||0):0):Math.max(0,expected-collected);
+      return `${pageHeader(role==="landlord"?"Rent & payments":"My rent & payments",role==="landlord"?"Monthly rent ledger · demo transactions only":"Payment history for your home",role==="tenant"?`<button class="button gold" data-action="open-modal" data-modal="payment">Pay rent · demo</button>`:`<button class="button gold" data-action="open-modal" data-modal="payment">＋ Record payment</button>`)}<div class="cards">${metric("December expected",money(expected),"Occupied units in sample","◉")}${metric("December received",money(collected),"DEMO transactions only","↗",true)}${metric(role==="tenant"?"Your current balance":"Outstanding balance",money(balance),role==="tenant"?"Room 03 · December":"Across occupied units","!")}${metric("Payment channel","TEST ONLY","No M-Pesa or bank connection","◇")}</div><section class="panel"><div class="panel-head"><div><h2>${role==="tenant"?"Your payment history":"All payment records"}</h2><p>Every transaction shown here is simulated and stored only in this browser.</p></div></div>${paymentTable(role==="tenant"?data.tenantPayments:data.payments)}</section><div class="shop-banner"><span>ⓘ</span><div><strong>Safe demo environment</strong>No real M-Pesa, KCB bank account, payment credentials, or money movement is connected.</div></div>`;
+    }
+    function maintenancePage(){let list=role==="tenant"?data.tenantRequests:data.maintenance;return `${pageHeader(role==="tenant"?"Maintenance requests":"Maintenance",role==="tenant"?"Report a concern and follow its progress":"Requests reported by residents",`<button class="button gold" data-action="open-modal" data-modal="maintenance">＋ Report an issue</button>`)}${list.length?`<section class="panel"><div class="panel-head"><div><h2>${role==="tenant"?"Your requests":"All open requests"}</h2><p>Keep residents informed at every step</p></div></div><div class="table-wrap"><table><thead><tr><th>Issue</th><th>Tenant</th><th>Unit</th><th>Reported</th><th>Priority</th><th>Status</th>${role==="landlord"?"<th>Update</th>":""}</tr></thead><tbody>${list.map((m,i)=>`<tr><td><strong>${escapeHtml(m.issue)}</strong></td><td>${escapeHtml(m.name||tenantName)}</td><td>${escapeHtml(m.unit||tenantUnit)}</td><td>${escapeHtml(m.date)}</td><td>${stateTag(m.priority||"Normal")}</td><td>${stateTag(m.status)}</td>${role==="landlord"?`<td><select class="search" data-action="maintenance-status" data-index="${i}" style="min-width:110px;padding:6px"><option ${m.status==="Open"?"selected":""}>Open</option><option ${m.status==="In progress"?"selected":""}>In progress</option><option ${m.status==="Resolved"?"selected":""}>Resolved</option></select></td>`:""}</tr>`).join("")}</tbody></table></div></section>`:`<section class="panel"><div class="empty">No maintenance requests yet. Use “Report an issue” to get started.</div></section>`}<div class="shop-banner"><span>✳</span><div><strong>We’re here to help.</strong>Include enough detail for the property team to understand and follow up on the issue.</div></div>`;}
+    function announcementList(list){return list.length?list.map(a=>`<div class="notice"><strong>${escapeHtml(a.title)}</strong><p>${escapeHtml(a.text)}</p><time>${escapeHtml(a.date)}</time></div>`).join(""):`<div class="empty">No announcements yet.</div>`;}
+    function announcementsPage(){return `${pageHeader("Announcements","Building updates and resident communications",role==="landlord"?`<button class="button gold" data-action="open-modal" data-modal="announcement">＋ New announcement</button>`:"")}<section class="panel"><div class="panel-head"><div><h2>${role==="tenant"?"Community updates":"Published announcements"}</h2><p>${data.announcements.length} updates shared with the community</p></div></div><div class="panel-body">${announcementList(data.announcements)}</div></section>`;}
+    function tenantHome(){
+      const room=data.units.find(u=>u.id===tenantUnit)||{rent:4000};
+      return `${pageHeader("My home","Your Aurema tenant portal · Demo account")}
+      <div class="tenant-welcome"><div><div class="eyebrow">Welcome home</div><h2>${tenantName}</h2><p>${tenantUnit} · Single room · Aurema Apartments</p></div><div class="due-amount"><span>December rent due</span><strong>${money(data.due.includes(tenantName)?room.rent:0)}</strong><button class="button gold small" data-action="open-modal" data-modal="payment">Pay rent · demo</button></div></div>
+      <div class="cards">${metric("My home",tenantUnit,"Single room · completed","⌂")}${metric("Monthly rent",money(room.rent),"Due on the 1st of each month","◉")}${metric("Latest payment",data.tenantPayments[0]?money(data.tenantPayments[0].amount):"—",data.tenantPayments[0]?data.tenantPayments[0].date:"No payments yet","↗",true)}${metric("Open requests",data.tenantRequests.filter(m=>m.status!=="Resolved").length,"Maintenance updates","⚒")}</div>
+      <div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>Recent payment history</h2><p>Your demo transactions</p></div><button class="button light small" data-action="navigate" data-page="payments">View history</button></div>${paymentTable(data.tenantPayments)}</section><section class="panel"><div class="panel-head"><div><h2>From the property team</h2><p>Latest community update</p></div><button class="button light small" data-action="navigate" data-page="announcements">All updates</button></div><div class="panel-body">${announcementList(data.announcements.slice(0,1))}</div></section></div>
+      <div class="shop-banner"><span>ⓘ</span><div><strong>Your privacy matters.</strong>This is a sample tenant account with fictional details. No real tenant data or payment service is used.</div></div>`;
+    }
+    function tenantPage(){if(page==="home")return tenantHome();if(page==="payments")return paymentsPage();if(page==="maintenance")return maintenancePage();if(page==="announcements")return announcementsPage();return tenantHome();}
+    function landlordPage(){switch(page){case"units":return unitsPage();case"tenants":return tenantsPage();case"payments":return paymentsPage();case"maintenance":return maintenancePage();case"announcements":return announcementsPage();default:return dashboard();}}
+    function openModal(type){
+      let title="",body="";
+      if(type==="tenant"){
+        const vacant=data.units.filter(u=>!u.tenant);
+        title="Register a tenant";
+        body=`<form id="tenantForm"><div class="field"><label for="tenantName">Tenant or business name</label><input id="tenantName" name="name" required placeholder="e.g. Sample Resident"></div><div class="field"><label for="tenantPhone">Phone number · fictional only</label><input id="tenantPhone" name="phone" placeholder="07XX XXX XXX"></div><div class="field"><label for="tenantUnit">Assign a completed unit</label><select id="tenantUnit" name="unit" required>${vacant.map(u=>`<option value="${u.id}">${u.id} · ${u.type==="shop"?"Commercial shop":"Single room"} · ${money(u.rent)}/month</option>`).join("")}</select></div>${vacant.length?"":'<p class="helper">There are no vacant completed units. Future development floors cannot be assigned.</p>'}<p class="helper">Sample records only. Please do not enter real tenant personal information.</p><button class="button gold full" ${vacant.length?"":"disabled"}>Register tenant &amp; assign unit</button></form>`;
+      } else if(type==="payment"){
+        title="Simulate a rent payment";
+          const options=(role==="tenant"?data.units.filter(u=>u.id===tenantUnit):data.units.filter(u=>u.tenant));
+          const defaultAmount=options[0]?.rent||4000;
+          body=`<div class="shop-banner"><span>ⓘ</span><div><strong>Test transaction only</strong>This does not contact M-Pesa or KCB and does not transfer money.</div></div><form id="paymentForm"><div class="field"><label for="payUnit">Unit / tenant</label><select id="payUnit" name="unit">${options.map(u=>`<option value="${u.id}">${u.id} · ${escapeHtml(u.tenant)} · ${money(u.rent)}</option>`).join("")}</select></div><div class="field"><label for="payAmount">Amount (KSh)</label><input id="payAmount" name="amount" type="number" min="1" value="${defaultAmount}" required></div><div class="field"><label for="payMethod">Demo payment method</label><select name="method" id="payMethod"><option>M-Pesa · demo</option><option>Bank transfer · demo</option><option>Cash · demo</option></select></div><p class="helper">A fictional DEMO reference will be created and shown in payment history.</p><button class="button gold full">Run test transaction</button></form>`;
+      }else if(type==="maintenance"){
+        title="Report a maintenance issue";
+        body=`<form id="maintenanceForm"><div class="field"><label for="issueUnit">Unit</label><select id="issueUnit" name="unit">${(role==="tenant"?[data.units.find(u=>u.id===tenantUnit)]:data.units.filter(u=>u.tenant)).filter(Boolean).map(u=>`<option>${u.id}</option>`).join("")}</select></div><div class="field"><label for="issueText">What needs attention?</label><textarea id="issueText" name="issue" required placeholder="Describe the issue..."></textarea></div><div class="field"><label for="priority">Priority</label><select id="priority" name="priority"><option>Normal</option><option>High</option></select></div><button class="button gold full">Submit maintenance request</button></form>`;
+      }else if(type==="announcement"){
+        title="Create an announcement";
+        body=`<form id="announcementForm"><div class="field"><label for="announcementTitle">Title</label><input id="announcementTitle" name="title" required placeholder="A short, clear headline"></div><div class="field"><label for="announcementText">Message</label><textarea id="announcementText" name="text" required placeholder="Share an update with residents..."></textarea></div><button class="button gold full">Publish announcement</button></form>`;
+      }
+      document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modalBackdrop").classList.add("show");
+      const form=document.querySelector("#modalBody form");if(form)form.addEventListener("submit",submitForm);
+      if(type==="payment"){
+        const unitSelect=document.getElementById("payUnit"),amountInput=document.getElementById("payAmount");
+        unitSelect.addEventListener("change",()=>{const unit=data.units.find(u=>u.id===unitSelect.value);if(unit)amountInput.value=unit.rent;});
+      }
+    }
+    function closeModal(){document.getElementById("modalBackdrop").classList.remove("show");}
+    function toast(message){let t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800);}
+    function submitForm(e){
+      e.preventDefault();const f=new FormData(e.currentTarget);
+      if(e.currentTarget.id==="tenantForm"){
+        const unit=data.units.find(u=>u.id===f.get("unit"));if(!unit)return;
+        unit.tenant=String(f.get("name")).trim();unit.phone=String(f.get("phone")).trim();data.due.push(unit.tenant);
+        toast(`${unit.tenant} assigned to ${unit.id} · demo record`);
+      }else if(e.currentTarget.id==="paymentForm"){
+        const unit=data.units.find(u=>u.id===f.get("unit"));if(!unit)return;
+        const amount=Number(f.get("amount"));if(!Number.isFinite(amount)||amount<=0){toast("Enter a valid demo payment amount.");return;}
+        const tx={name:unit.tenant||tenantName,unit:unit.id,amount,date:"2026-12-14",method:f.get("method"),status:amount>=unit.rent?"Paid":"Partial",ref:"DEMO-"+Math.floor(1000+Math.random()*8999)};
+        if(role==="tenant"){data.tenantPayments.unshift({...tx});data.payments.unshift(tx);if(amount>=unit.rent)data.due=data.due.filter(n=>n!==tenantName);}
+        else{data.payments.unshift(tx);if(amount>=unit.rent)data.due=data.due.filter(n=>n!==unit.tenant);}
+        toast(`Test transaction complete · ${tx.ref} · no money moved`);
+      }else if(e.currentTarget.id==="maintenanceForm"){
+        const item={unit:f.get("unit"),name:role==="tenant"?tenantName:(data.units.find(u=>u.id===f.get("unit"))?.tenant||"Demo resident"),issue:String(f.get("issue")).trim(),priority:f.get("priority"),status:"Open",date:"2026-12-14"};
+        if(role==="tenant")data.tenantRequests.unshift(item);else data.maintenance.unshift(item);
+        toast("Maintenance request submitted · demo");
+      }else if(e.currentTarget.id==="announcementForm"){
+        data.announcements.unshift({title:String(f.get("title")).trim(),text:String(f.get("text")).trim(),date:"2026-12-14"});
+        toast("Announcement published to demo portal");
+      }
+      save();closeModal();render();
+    }
+    document.addEventListener("click",e=>{
+      const el=e.target.closest("[data-action]");if(!el)return;
+      const action=el.dataset.action;
+      if(action==="enter")enter(el.dataset.role);
+      if(action==="home")home();
+      if(action==="navigate"){page=el.dataset.page;render();}
+      if(action==="open-modal")openModal(el.dataset.modal);
+      if(action==="close-modal")closeModal();
+      if(action==="menu")document.getElementById("sidebar").classList.toggle("open");
+    });
+    document.addEventListener("change",e=>{
+      if(e.target.id==="roleSwitch")setRole(e.target.value);
+      if(e.target.matches('[data-action="maintenance-status"]')){
+        const list=role==="tenant"?data.tenantRequests:data.maintenance;
+        if(list[e.target.dataset.index]){list[e.target.dataset.index].status=e.target.value;save();render();toast("Request status updated");}
+      }
+    });
+    document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+  </script>
+</body>
+</html>
